@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHC Academy – Nền tảng học tập doanh nghiệp</title>
+<meta name="description" content="MHC Academy – Hệ thống quản lý học tập doanh nghiệp hiện đại, thông minh và hiệu quả.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+  if (!localStorage.getItem('mhc_user')) {
+    window.location.href = 'login.html';
+  }
+  function handleLogout() {
+    localStorage.removeItem('mhc_user');
+    window.location.href = 'login.html';
+  }
+</script>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <svg viewBox="0 0 300 80" width="180" height="48" xmlns="http://www.w3.org/2000/svg">
+        <!-- Exact Hexagon Construction -->
+        <path d="M10,40 L25,14 L55,14 L70,40 L55,66 L25,66 Z" fill="none" />
+        <!-- Blue Top -->
+        <path d="M25,14 L55,14 L70,40 L60,40 L50,22 L30,22 L20,40 L10,40 Z" fill="#1A4DA0"/>
+        <!-- Orange Bottom -->
+        <path d="M10,40 L20,40 L30,58 L50,58 L60,40 L70,40 L55,66 L25,66 Z" fill="#F5A000"/>
+        <!-- Green Stripe -->
+        <path d="M10,40 L22,60 L35,60 L23,40 Z" fill="#27AE60"/>
+        <!-- Red Dot -->
+        <circle cx="40" cy="40" r="8" fill="#E53535"/>
+        
+        <!-- Text MHC -->
+        <text x="85" y="52" font-family="Segoe UI, Frutiger, sans-serif" font-weight="800" font-size="52" fill="#1A4DA0" letter-spacing="-1">MHC</text>
+        <circle cx="218" cy="24" r="8" fill="none" stroke="#1A4DA0" stroke-width="1.5"/>
+        <text x="214" y="28" font-family="Arial" font-size="10" font-weight="bold" fill="#1A4DA0">R</text>
+        
+        <!-- Tagline -->
+        <text x="86" y="72" font-family="Georgia, serif" font-style="italic" font-size="13" font-weight="600" fill="#777">Build Quality - Build Trust</text>
+      </svg>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">NT</div>
+    <div class="user-info">
+      <div class="user-name">Nguyễn Thành</div>
+      <div class="user-role">Học viên</div>
+    </div>
+    <div class="user-xp"><i class="fas fa-star"></i> 1.240 XP</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-label">Chính</div>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-home"></i><span>Tổng quan</span>
+        <div class="nav-badge">3</div>
+      </a>
+      <a href="#" class="nav-item" data-page="courses">
+        <i class="fas fa-book-open"></i><span>Khóa học</span>
+      </a>
+      <a href="#" class="nav-item" data-page="paths">
+        <i class="fas fa-route"></i><span>Lộ trình học</span>
+      </a>
+      <a href="#" class="nav-item" data-page="live">
+        <i class="fas fa-video"></i><span>Học trực tuyến</span>
+        <div class="nav-badge live">Live</div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Phát triển</div>
+      <a href="#" class="nav-item" data-page="skills">
+        <i class="fas fa-brain"></i><span>Kỹ năng</span>
+      </a>
+      <a href="#" class="nav-item" data-page="achievements">
+        <i class="fas fa-trophy"></i><span>Thành tích</span>
+      </a>
+      <a href="#" class="nav-item" data-page="leaderboard">
+        <i class="fas fa-ranking-star"></i><span>Bảng xếp hạng</span>
+      </a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Quản lý</div>
+      <a href="#" class="nav-item" data-page="reports">
+        <i class="fas fa-chart-bar"></i><span>Báo cáo</span>
+      </a>
+      <a href="#" class="nav-item" data-page="bod-report">
+        <i class="fas fa-chart-pie"></i><span>Báo cáo BOD</span>
+      </a>
+      <a href="#" class="nav-item" data-page="users">
+        <i class="fas fa-users"></i><span>Người dùng</span>
+      </a>
+      <a href="#" class="nav-item" data-page="admin">
+        <i class="fas fa-shield-halved"></i><span>Hệ thống Admin</span>
+        <div class="nav-badge" style="background: var(--orange);">Mới</div>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <i class="fas fa-cog"></i><span>Cài đặt</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="storage-info">
+      <div class="storage-label"><i class="fas fa-database"></i> Dung lượng</div>
+      <div class="storage-bar"><div class="storage-fill" style="width:62%"></div></div>
+      <div class="storage-text">6.2 GB / 10 GB</div>
+    </div>
+    <button onclick="handleLogout()" style="width: 100%; margin-top: 16px; background: rgba(229,53,53,0.1); color: var(--red); border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;">
+      <i class="fas fa-sign-out-alt"></i> Đăng xuất
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="mainContent">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Tìm kiếm khóa học, kỹ năng..." id="searchInput">
+        <kbd>Ctrl+K</kbd>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="themeToggle" title="Đổi giao diện">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="icon-btn" id="notifBtn">
+        <i class="fas fa-bell"></i>
+        <span class="badge">3</span>
+      </button>
+      <div class="topbar-user">
+        <div class="user-avatar-sm">NT</div>
+        <div>
+          <div class="user-name-sm">Nguyễn Thành</div>
+          <div class="user-dept">P. Năng lượng tái tạo</div>
+        </div>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE: DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <div class="welcome-greeting">Chào buổi chiều, Nguyễn Thành! 👋</div>
+        <h1>Hôm nay bạn muốn học gì?</h1>
+        <p>Bạn đang tiến rất tốt — tiếp tục duy trì chuỗi 12 ngày học liên tiếp! 🔥</p>
+        <div class="mhc-tagline-badge"><span class="mhc-dot blue"></span><span class="mhc-dot orange"></span><span class="mhc-dot green"></span> <em>Build Quality - Build Trust</em></div>
+        <div class="welcome-actions">
+          <button class="btn-primary" onclick="switchPage('courses')"><i class="fas fa-play"></i> Tiếp tục học</button>
+          <button class="btn-outline" onclick="switchPage('paths')"><i class="fas fa-route"></i> Xem lộ trình</button>
+        </div>
+      </div>
+      <div class="welcome-stats">
+        <div class="streak-card">
+          <div class="streak-icon">🔥</div>
+          <div class="streak-num">12</div>
+          <div class="streak-label">Ngày liên tiếp</div>
+        </div>
+        <div class="streak-card">
+          <div class="streak-icon">📚</div>
+          <div class="streak-num">47</div>
+          <div class="streak-label">Bài đã hoàn thành</div>
+        </div>
+        <div class="streak-card">
+          <div class="streak-icon">⏱️</div>
+          <div class="streak-num">38h</div>
+          <div class="streak-label">Thời gian học</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFESSIONAL ONBOARDING ROADMAP WIDGET -->
+    <div class="onboarding-roadmap-widget" id="onboardingRoadmap">
+      <div class="roadmap-header">
+        <div class="roadmap-title-area">
+          <h2><i class="fas fa-rocket text-blue"></i> Lộ trình Hội nhập Chuyên nghiệp</h2>
+          <p>Chào mừng bạn gia nhập đại gia đình MHC! Hãy hoàn thành các bước dưới đây để bắt đầu hành trình của mình.</p>
+        </div>
+        <div class="roadmap-status-badge" style="display: flex; gap: 8px; align-items: center;">
+          <span style="background: rgba(26,77,160,0.1); color: var(--accent); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">
+            <i class="fas fa-calendar-check"></i> Ngày 1 / 30
+          </span>
+          <button onclick="dismissOnboarding()" style="background: none; border: none; color: var(--text2); cursor: pointer; font-size: 18px; padding: 4px;"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+
+      <div class="roadmap-timeline-container">
+        <div class="roadmap-line">
+          <div class="roadmap-line-progress" style="width: 25%;"></div>
+        </div>
+        <div class="roadmap-steps">
+          <div class="roadmap-step-item done">
+            <div class="step-node"><i class="fas fa-door-open"></i></div>
+            <div class="step-node-info">
+              <div class="step-node-title">Chào mừng</div>
+              <div class="step-node-sub">Ngày 1</div>
+            </div>
+          </div>
+          <div class="roadmap-step-item active">
+            <div class="step-node"><i class="fas fa-users"></i></div>
+            <div class="step-node-info">
+              <div class="step-node-title">Văn hóa</div>
+              <div class="step-node-sub">Tuần 1</div>
+            </div>
+          </div>
+          <div class="roadmap-step-item">
+            <div class="step-node"><i class="fas fa-file-signature"></i></div>
+            <div class="step-node-info">
+              <div class="step-node-title">Quy trình</div>
+              <div class="step-node-sub">Tuần 2</div>
+            </div>
+          </div>
+          <div class="roadmap-step-item">
+            <div class="step-node"><i class="fas fa-brain"></i></div>
+            <div class="step-node-info">
+              <div class="step-node-title">Kỹ năng</div>
+              <div class="step-node-sub">Tuần 3</div>
+            </div>
+          </div>
+          <div class="roadmap-step-item">
+            <div class="step-node"><i class="fas fa-trophy"></i></div>
+            <div class="step-node-info">
+              <div class="step-node-title">Hòa nhập</div>
+              <div class="step-node-sub">Tuần 4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-footer">
+        <div class="next-task-card">
+          <i class="fas fa-arrow-right"></i>
+          <div>
+            <strong>Nhiệm vụ tiếp theo:</strong> 
+            <span style="color: var(--text2);">Hoàn thành khóa học "Văn hóa & Giá trị cốt lõi MHC"</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="switchPage('courses')">Tiếp tục ngay <i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon blue"><i class="fas fa-book-open"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-value">8</div>
+          <div class="kpi-label">Khóa đang học</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> 2 khóa mới tháng này</div>
+        </div>
+        <div class="kpi-chart-mini" id="kpi1"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fas fa-check-circle"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-value">23</div>
+          <div class="kpi-label">Khóa hoàn thành</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> +3 so với tháng trước</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon purple"><i class="fas fa-certificate"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-value">6</div>
+          <div class="kpi-label">Chứng chỉ đạt được</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> 1 mới nhất</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon orange"><i class="fas fa-star"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-value">1.240</div>
+          <div class="kpi-label">Điểm kinh nghiệm</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> Top 8% công ty</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="dashboard-grid">
+
+      <!-- ONGOING COURSES -->
+      <div class="widget span-2">
+        <div class="widget-header">
+          <h3><i class="fas fa-play-circle"></i> Đang học</h3>
+          <button class="btn-link" onclick="switchPage('courses')">Xem tất cả <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="ongoing-list">
+          <div class="ongoing-item">
+            <div class="course-thumb" style="background: linear-gradient(135deg,#667eea,#764ba2)">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="course-detail">
+              <div class="course-title">Quản lý Dự án EPC (Dầu khí & Năng lượng)</div>
+              <div class="course-meta"><span><i class="fas fa-clock"></i> 4h 30m còn lại</span><span><i class="fas fa-layer-group"></i> 12/20 bài</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+              <div class="progress-text">60% hoàn thành</div>
+            </div>
+            <button class="btn-continue"><i class="fas fa-play"></i> Tiếp tục</button>
+          </div>
+          <div class="ongoing-item">
+            <div class="course-thumb" style="background: linear-gradient(135deg,#f093fb,#f5576c)">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <div class="course-detail">
+              <div class="course-title">Kiểm soát An toàn HSE trên Công trường</div>
+              <div class="course-meta"><span><i class="fas fa-clock"></i> 2h 15m còn lại</span><span><i class="fas fa-layer-group"></i> 8/12 bài</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+              <div class="progress-text">75% hoàn thành</div>
+            </div>
+            <button class="btn-continue"><i class="fas fa-play"></i> Tiếp tục</button>
+          </div>
+          <div class="ongoing-item">
+            <div class="course-thumb" style="background: linear-gradient(135deg,#4facfe,#00f2fe)">
+              <i class="fas fa-code"></i>
+            </div>
+            <div class="course-detail">
+              <div class="course-title">Giám sát Chất lượng Công trình Dân dụng</div>
+              <div class="course-meta"><span><i class="fas fa-clock"></i> 8h còn lại</span><span><i class="fas fa-layer-group"></i> 5/25 bài</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+              <div class="progress-text">20% hoàn thành</div>
+            </div>
+            <button class="btn-continue"><i class="fas fa-play"></i> Tiếp tục</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEARNING CHART -->
+      <div class="widget">
+        <div class="widget-header">
+          <h3><i class="fas fa-chart-area"></i> Hoạt động học tập</h3>
+          <select class="chart-select">
+            <option>7 ngày</option>
+            <option>30 ngày</option>
+          </select>
+        </div>
+        <canvas id="activityChart" height="200"></canvas>
+      </div>
+
+      <!-- UPCOMING DEADLINES -->
+      <div class="widget">
+        <div class="widget-header">
+          <h3><i class="fas fa-calendar-alt"></i> Hạn chót sắp tới</h3>
+        </div>
+        <div class="deadline-list">
+          <div class="deadline-item urgent">
+            <div class="deadline-dot"></div>
+            <div class="deadline-info">
+              <div class="deadline-course">Tiêu chuẩn Thiết kế Kỹ thuật (FEED)</div>
+              <div class="deadline-date"><i class="fas fa-clock"></i> Còn 2 ngày</div>
+            </div>
+            <div class="deadline-progress">35%</div>
+          </div>
+          <div class="deadline-item warning">
+            <div class="deadline-dot"></div>
+            <div class="deadline-info">
+              <div class="deadline-course">Quy trình Nghiệm thu Xây lắp Công nghiệp</div>
+              <div class="deadline-date"><i class="fas fa-clock"></i> Còn 7 ngày</div>
+            </div>
+            <div class="deadline-progress">60%</div>
+          </div>
+          <div class="deadline-item normal">
+            <div class="deadline-dot"></div>
+            <div class="deadline-info">
+              <div class="deadline-course">Quản trị Rủi ro Dự án Điện Gió</div>
+              <div class="deadline-date"><i class="fas fa-clock"></i> Còn 14 ngày</div>
+            </div>
+            <div class="deadline-progress">80%</div>
+          </div>
+          <div class="deadline-item normal">
+            <div class="deadline-dot"></div>
+            <div class="deadline-info">
+              <div class="deadline-course">Kiểm soát Chi phí Thi công Dân dụng</div>
+              <div class="deadline-date"><i class="fas fa-clock"></i> Còn 21 ngày</div>
+            </div>
+            <div class="deadline-progress">10%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAINING CALENDAR -->
+      <div class="widget">
+        <div class="widget-header"><h3><i class="fas fa-calendar-alt"></i> Lịch đào tạo Sắp tới</h3></div>
+        <div class="calendar-list" style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="cal-item" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; background: rgba(245,160,0,0.05); border-left: 4px solid var(--orange);">
+            <div style="text-align: center; width: 40px;"><div style="font-size: 10px; font-weight: 700; color: var(--text2);">Th5</div><div style="font-size: 16px; font-weight: 800; color: var(--orange);">12</div></div>
+            <div style="flex: 1;"><div style="font-size: 13px; font-weight: 700;">Hội thảo FIDIC 2017</div><div style="font-size: 11px; color: var(--text2);">09:00 · Zoom</div></div>
+          </div>
+          <div class="cal-item" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; background: rgba(26,77,160,0.05); border-left: 4px solid var(--blue);">
+            <div style="text-align: center; width: 40px;"><div style="font-size: 10px; font-weight: 700; color: var(--text2);">Th5</div><div style="font-size: 16px; font-weight: 800; color: var(--blue);">15</div></div>
+            <div style="flex: 1;"><div style="font-size: 13px; font-weight: 700;">An toàn Dầu khí</div><div style="font-size: 11px; color: var(--text2);">14:00 · P.A1</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS RADAR -->
+      <div class="widget">
+        <div class="widget-header">
+          <h3><i class="fas fa-brain"></i> Kỹ năng của tôi</h3>
+          <button class="btn-link" onclick="switchPage('skills')">Chi tiết <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <canvas id="skillChart" height="220"></canvas>
+      </div>
+
+      <!-- LEADERBOARD MINI -->
+      <div class="widget">
+        <div class="widget-header">
+          <h3><i class="fas fa-trophy"></i> Bảng xếp hạng tháng</h3>
+          <button class="btn-link" onclick="switchPage('leaderboard')">Xem đầy đủ <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="leaderboard-mini">
+          <div class="lb-item rank-1">
+            <div class="lb-rank">🥇</div>
+            <div class="lb-avatar" style="background:#ffd700">TH</div>
+            <div class="lb-info"><div class="lb-name">Trần Hương</div><div class="lb-dept">P. Marketing Truyền thông</div></div>
+            <div class="lb-xp">2.840 XP</div>
+          </div>
+          <div class="lb-item rank-2">
+            <div class="lb-rank">🥈</div>
+            <div class="lb-avatar" style="background:#c0c0c0">MĐ</div>
+            <div class="lb-info"><div class="lb-name">Minh Đức</div><div class="lb-dept">P. Dự án Oil & Gas</div></div>
+            <div class="lb-xp">2.510 XP</div>
+          </div>
+          <div class="lb-item rank-3">
+            <div class="lb-rank">🥉</div>
+            <div class="lb-avatar" style="background:#cd7f32">LA</div>
+            <div class="lb-info"><div class="lb-name">Lan Anh</div><div class="lb-dept">P. Nhân sự Hành chính</div></div>
+            <div class="lb-xp">2.290 XP</div>
+          </div>
+          <div class="lb-item me">
+            <div class="lb-rank">#8</div>
+            <div class="lb-avatar" style="background:var(--accent)">NT</div>
+            <div class="lb-info"><div class="lb-name">Nguyễn Thành <span class="you-tag">Bạn</span></div><div class="lb-dept">P. Năng lượng tái tạo</div></div>
+            <div class="lb-xp">1.240 XP</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECOMMENDED -->
+      <div class="widget span-2">
+        <div class="widget-header">
+          <h3><i class="fas fa-wand-magic-sparkles"></i> Gợi ý cho bạn</h3>
+          <div class="ai-tag"><i class="fas fa-robot"></i> AI đề xuất</div>
+        </div>
+        <div class="recommend-grid">
+          <div class="recommend-card" onclick="switchPage('courses')">
+            <div class="rc-thumb" style="background:linear-gradient(135deg,#11998e,#38ef7d)"><i class="fas fa-file-contract"></i></div>
+            <div class="rc-info">
+              <div class="rc-category">Vận hành & Hệ thống</div>
+              <div class="rc-title">Quản lý Hợp đồng FIDIC</div>
+              <div class="rc-meta"><span><i class="fas fa-star text-yellow"></i> 4.8</span><span><i class="fas fa-users"></i> 234 học viên</span><span><i class="fas fa-clock"></i> 6h 20m</span></div>
+            </div>
+            <div class="rc-match">95% phù hợp</div>
+          </div>
+          <div class="recommend-card" onclick="switchPage('courses')">
+            <div class="rc-thumb" style="background:linear-gradient(135deg,#fc4a1a,#f7b733)"><i class="fas fa-cube"></i></div>
+            <div class="rc-info">
+              <div class="rc-category">Xây dựng DD & CN</div>
+              <div class="rc-title">Ứng dụng BIM trong Thi công</div>
+              <div class="rc-meta"><span><i class="fas fa-star text-yellow"></i> 4.7</span><span><i class="fas fa-users"></i> 512 học viên</span><span><i class="fas fa-clock"></i> 8h</span></div>
+            </div>
+            <div class="rc-match">89% phù hợp</div>
+          </div>
+          <div class="recommend-card" onclick="switchPage('courses')">
+            <div class="rc-thumb" style="background:linear-gradient(135deg,#373b44,#4286f4)"><i class="fas fa-oil-can"></i></div>
+            <div class="rc-info">
+              <div class="rc-category">Dầu khí (Oil & Gas)</div>
+              <div class="rc-title">Kỹ thuật Thi công Chống ăn mòn (Dầu khí)</div>
+              <div class="rc-meta"><span><i class="fas fa-star text-yellow"></i> 4.9</span><span><i class="fas fa-users"></i> 891 học viên</span><span><i class="fas fa-clock"></i> 10h</span></div>
+            </div>
+            <div class="rc-match">82% phù hợp</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE: COURSES -->
+  <div class="page" id="page-courses">
+    <div class="page-header">
+      <div>
+        <h1>Thư viện khóa học</h1>
+        <p>Khám phá hơn 200+ khóa học từ chuyên gia hàng đầu</p>
+      </div>
+      <button class="btn-primary"><i class="fas fa-plus"></i> Đề xuất khóa học</button>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <button class="ftab active">Tất cả</button>
+        <button class="ftab">Đang học</button>
+        <button class="ftab">Chưa bắt đầu</button>
+        <button class="ftab">Đã hoàn thành</button>
+        <button class="ftab">Bắt buộc</button>
+      </div>
+      <div class="filter-options">
+        <select class="filter-select" id="catFilter"><option value="all">Tất cả danh mục</option><option>Onboarding</option><option>Kỹ năng mềm</option><option>Đầu tư & Kinh doanh</option><option>Xây dựng DD & CN</option><option>Dầu khí (Oil & Gas)</option><option>Cung ứng & Mua sắm</option><option>Vận hành & Hệ thống</option><option>QHSE & ESG</option></select>
+        <select class="filter-select"><option>Sắp xếp: Mới nhất</option><option>Đánh giá cao nhất</option><option>Phổ biến nhất</option></select>
+        <div class="view-toggle">
+          <button class="vt active" id="gridView"><i class="fas fa-th"></i></button>
+          <button class="vt" id="listView"><i class="fas fa-list"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE GRID -->
+    <div class="course-grid" id="courseGrid">
+      <!-- courses rendered by JS -->
+    </div>
+  </div>
+
+  <!-- PAGE: PATHS -->
+  <div class="page" id="page-paths">
+    <div class="page-header">
+      <div>
+        <h1>Lộ trình học tập</h1>
+        <p>Học theo lộ trình có cấu trúc để phát triển sự nghiệp</p>
+      </div>
+    </div>
+    <div class="paths-grid" id="pathsGrid">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+
+  <!-- PAGE: REPORTS (General Analytics) -->
+  <div class="page" id="page-reports">
+    <div class="page-header">
+      <div>
+        <h1>Phân tích Hiệu quả Đào tạo (Kirkpatrick Model)</h1>
+        <p>Theo dõi và đánh giá toàn diện từ Phản hồi đến Kết quả kinh doanh</p>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <button class="btn-primary" onclick="window.print()"><i class="fas fa-print"></i> In báo cáo</button>
+      </div>
+    </div>
+
+    <!-- REPORT SUB-TABS -->
+    <div class="filter-tabs" style="margin-bottom: 24px; background: var(--bg2); padding: 6px; border-radius: 12px; display: inline-flex; gap: 4px;">
+      <button class="ftab active" onclick="switchReportTab('summary')">Tổng quan</button>
+      <button class="ftab" onclick="switchReportTab('l1')">L1: Phản hồi</button>
+      <button class="ftab" onclick="switchReportTab('l2')">L2: Kiến thức</button>
+      <button class="ftab" onclick="switchReportTab('l3')">L3: Hành vi</button>
+      <button class="ftab" onclick="switchReportTab('l4')">L4: Kết quả (ROI)</button>
+    </div>
+
+    <!-- SUB-SECTION: SUMMARY (General Dashboard) -->
+    <div id="report-summary" class="report-section active">
+      <!-- KIRKPATRICK L1-L4 KPIS -->
+      <div class="report-kpis" style="grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;">
+        <div class="report-kpi" style="border-top: 4px solid var(--blue);">
+          <div class="rk-value">4.85/5</div>
+          <div class="rk-label">L1: Hài lòng (Reaction)</div>
+          <div style="font-size: 11px; color: var(--green); margin-top: 4px;"><i class="fas fa-caret-up"></i> +0.2 so với 2025</div>
+        </div>
+        <div class="report-kpi" style="border-top: 4px solid var(--green);">
+          <div class="rk-value">+42%</div>
+          <div class="rk-label">L2: Tiến bộ (Learning)</div>
+          <div style="font-size: 11px; color: var(--text2); margin-top: 4px;">Điểm Quiz trung bình: 88/100</div>
+        </div>
+        <div class="report-kpi" style="border-top: 4px solid var(--orange);">
+          <div class="rk-value">76%</div>
+          <div class="rk-label">L3: Ứng dụng (Behavior)</div>
+          <div style="font-size: 11px; color: var(--orange); margin-top: 4px;">Theo đánh giá của Quản lý</div>
+        </div>
+        <div class="report-kpi" style="border-top: 4px solid var(--red);">
+          <div class="rk-value">191%</div>
+          <div class="rk-label">L4: Tác động (Results)</div>
+          <div style="font-size: 11px; color: var(--red); margin-top: 4px;">Hệ số ROI ước tính</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="widget span-2">
+          <div class="widget-header"><h3><i class="fas fa-chart-line"></i> Xu hướng Hoàn thành Khóa học (2026)</h3></div>
+          <canvas id="reportChart1" height="180"></canvas>
+        </div>
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-tasks"></i> Tỉ lệ Tuân thủ Đào tạo</h3></div>
+          <canvas id="complianceChart" height="240"></canvas>
+        </div>
+      </div>
+
+      <div class="dashboard-grid" style="margin-top: 24px;">
+        <div class="widget span-2">
+          <div class="widget-header"><h3><i class="fas fa-th"></i> Ma trận Năng lực theo Phòng ban</h3></div>
+          <div style="overflow-x: auto; margin-top: 15px;">
+            <table style="width:100%; border-collapse: collapse; font-size: 12px; text-align: center;">
+              <thead>
+                <tr style="background: var(--bg3); border-bottom: 2px solid var(--border);">
+                  <th style="padding: 12px; text-align: left;">Kỹ năng \ Khối</th>
+                  <th style="padding: 12px;">Đầu tư & PT</th>
+                  <th style="padding: 12px;">DA DD & CN</th>
+                  <th style="padding: 12px;">DA Oil & Gas</th>
+                  <th style="padding: 12px;">Cung ứng</th>
+                  <th style="padding: 12px;">Vận hành</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 12px; text-align: left; font-weight: 700;">Quản lý Dự án</td><td style="background: #1e40af; color: #fff;">92%</td><td style="background: #3b82f6; color: #fff;">75%</td><td style="background: #1e3a8a; color: #fff;">95%</td><td style="background: #93c5fd;">45%</td><td style="background: #eff6ff;">15%</td></tr>
+                <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 12px; text-align: left; font-weight: 700;">An toàn HSE</td><td style="background: #bfdbfe;">35%</td><td style="background: #2563eb; color: #fff;">88%</td><td style="background: #1e40af; color: #fff;">94%</td><td style="background: #eff6ff;">20%</td><td style="background: #1e3a8a; color: #fff;">96%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-chart-pie"></i> Phân bổ theo Khối</h3></div>
+          <canvas id="reportChart2" height="250"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-SECTION: LEVEL 1 (Reaction) -->
+    <div id="report-l1" class="report-section">
+      <div class="dashboard-grid">
+        <div class="widget span-2">
+          <div class="widget-header"><h3><i class="fas fa-smile"></i> Chỉ số Hài lòng Học viên (NPS & CSAT)</h3></div>
+          <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px;">
+            <div class="report-kpi"><h3>82</h3><p>Net Promoter Score</p></div>
+            <div class="report-kpi"><h3>4.82/5</h3><p>Chất lượng Giảng viên</p></div>
+            <div class="report-kpi"><h3>95%</h3><p>Hài lòng chung</p></div>
+          </div>
+          <canvas id="l1RatingChart" height="180" style="margin-top: 20px;"></canvas>
+        </div>
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-comments"></i> Phản hồi tiêu biểu</h3></div>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+            <div style="padding: 12px; background: var(--bg); border-radius: 8px; font-size: 13px; border-left: 4px solid var(--blue);">"Nội dung sát thực tế, giảng viên nhiệt tình."</div>
+            <div style="padding: 12px; background: var(--bg); border-radius: 8px; font-size: 13px; border-left: 4px solid var(--green);">"LMS mượt mà, dễ học."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-SECTION: LEVEL 2 (Learning) -->
+    <div id="report-l2" class="report-section">
+      <div class="dashboard-grid">
+        <div class="widget span-2">
+          <div class="widget-header"><h3><i class="fas fa-graduation-cap"></i> Kết quả Tiếp thu Kiến thức (Pre vs Post test)</h3></div>
+          <canvas id="l2ComparisonChart" height="220"></canvas>
+        </div>
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-award"></i> Tỉ lệ đạt chứng chỉ</h3></div>
+          <div style="text-align: center; padding: 30px;">
+            <div style="font-size: 48px; font-weight: 800; color: var(--green);">89.4%</div>
+            <div class="progress-bar" style="margin-top: 15px;"><div class="progress-fill" style="width: 89.4%; background: var(--green);"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-SECTION: LEVEL 3 (Behavior) -->
+    <div id="report-l3" class="report-section">
+      <div class="dashboard-grid">
+        <div class="widget span-2">
+          <div class="widget-header"><h3><i class="fas fa-user-check"></i> Đánh giá Năng lực ứng dụng</h3></div>
+          <canvas id="l3StakeholderChart" height="220"></canvas>
+        </div>
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-lightbulb"></i> Case Studies thành công</h3></div>
+          <div style="font-size: 13px; display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+            <div><strong>Dự án Vũng Tàu:</strong> Áp dụng BIM rút ngắn 12 ngày thi công.</div>
+            <div><strong>Ban Quản lý:</strong> Giảm 20% sai sót pháp lý hợp đồng.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-SECTION: LEVEL 4 (Results) -->
+    <div id="report-l4" class="report-section">
+      <div class="dashboard-grid">
+        <div class="widget span-2">
+          <div class="widget-header"><h3><i class="fas fa-money-bill-trend-up"></i> Tác động Kinh doanh & ROI</h3></div>
+          <canvas id="l4ImpactChart" height="220"></canvas>
+        </div>
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-calculator"></i> Hiệu số ROI</h3></div>
+          <div style="background: var(--bg); padding: 25px; border-radius: 15px; margin-top: 15px; text-align: center;">
+            <div style="font-size: 14px; color: var(--text2);">ROI Ước tính</div>
+            <div style="font-size: 42px; font-weight: 800; color: var(--blue);">191%</div>
+            <div style="font-size: 12px; color: var(--green); margin-top: 5px;">+3.2 tỷ VNĐ Lợi ích</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+      </div>
+      <button class="btn-outline"><i class="fas fa-download"></i> Tải chứng chỉ (5)</button>
+    </div>
+
+
+
+  <!-- PAGE: BOD REPORT (Strategic Executive Analytics) -->
+  <div class="page" id="page-bod-report">
+    <div class="page-header">
+      <div>
+        <h1>Báo cáo Chiến lược Ban Giám Đốc (BOD)</h1>
+        <p>Phân tích ROI, Ngân sách & Chỉ số Hiệu quả Đào tạo (YTD 2026)</p>
+      </div>
+      <button class="btn-primary" style="background:var(--orange);"><i class="fas fa-file-pdf"></i> Xuất Báo cáo Điều hành</button>
+    </div>
+    
+    <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;">
+      <div class="kpi-card" style="border-left: 4px solid var(--blue);">
+        <div class="kpi-info">
+          <div class="kpi-value" style="font-size:24px;">1.85 tỷ VNĐ</div>
+          <div class="kpi-label" style="font-weight:600; color:var(--text);">Tổng ngân sách đào tạo</div>
+          <div style="font-size: 11px; color: var(--text2); margin-top: 4px;">Đã giải ngân: 62%</div>
+        </div>
+      </div>
+      <div class="kpi-card" style="border-left: 4px solid var(--green);">
+        <div class="kpi-info">
+          <div class="kpi-value" style="font-size:24px;">191%</div>
+          <div class="kpi-label" style="font-weight:600; color:var(--text);">ROI (Giá trị hoàn vốn)</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> +12% so với kỳ trước</div>
+        </div>
+      </div>
+      <div class="kpi-card" style="border-left: 4px solid var(--orange);">
+        <div class="kpi-info">
+          <div class="kpi-value" style="font-size:24px;">42.5 giờ</div>
+          <div class="kpi-label" style="font-weight:600; color:var(--text);">Giờ đào tạo / nhân viên</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> +8 giờ so với mục tiêu</div>
+        </div>
+      </div>
+      <div class="kpi-card" style="border-left: 4px solid var(--red);">
+        <div class="kpi-info">
+          <div class="kpi-value" style="font-size:24px;">94.5%</div>
+          <div class="kpi-label" style="font-weight:600; color:var(--text);">Tỉ lệ giữ chân nhân tài</div>
+          <div style="font-size: 11px; color: var(--text2); margin-top: 4px;">Nhóm học viên tích cực</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- BUDGET VS PERFORMANCE -->
+      <div class="widget span-2">
+        <div class="widget-header">
+          <h3><i class="fas fa-chart-bar"></i> Ngân sách vs. Tác động Kinh doanh theo Khối</h3>
+        </div>
+        <canvas id="bodChartBudget" height="180"></canvas>
+      </div>
+
+      <!-- STRATEGIC GOALS RADAR -->
+      <div class="widget">
+        <div class="widget-header"><h3><i class="fas fa-bullseye"></i> Đáp ứng Mục tiêu Chiến lược</h3></div>
+        <canvas id="bodChartGoals" height="220"></canvas>
+        <div style="margin-top: 10px; font-size: 11px; color: var(--text2); text-align: center;">
+          Phân tích mức độ đáp ứng KPI doanh nghiệp thông qua đào tạo
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESSION PLANNING / HIGH-POTENTIALS -->
+    <div class="widget" style="margin-top: 24px;">
+      <div class="widget-header">
+        <h3><i class="fas fa-user-tie"></i> Phân tích Nhân sự Kế cận (High-Potentials - HiPo)</h3>
+        <button class="btn-link">Quản lý lộ trình kế nhiệm</button>
+      </div>
+      <div style="overflow-x: auto; margin-top: 15px;">
+        <table style="width:100%; border-collapse: collapse; text-align: left; font-size: 13px;">
+          <thead>
+            <tr style="background: var(--bg3); border-bottom: 2px solid var(--border);">
+              <th style="padding: 14px;">Nhân viên</th>
+              <th style="padding: 14px;">Vị trí hiện tại</th>
+              <th style="padding: 14px;">Lộ trình Kế nhiệm</th>
+              <th style="padding: 14px; text-align: center;">Độ sẵn sàng</th>
+              <th style="padding: 14px; text-align: center;">Năng lực (KPI)</th>
+              <th style="padding: 14px; text-align: right;">Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                <div style="width:32px;height:32px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;">MĐ</div>
+                Minh Đức
+              </td>
+              <td style="padding: 14px;">P. Quản lý Dự án</td>
+              <td style="padding: 14px;">Chỉ huy trưởng (PM)</td>
+              <td style="padding: 14px;">
+                <div class="progress-bar"><div class="progress-fill" style="width:95%; background: var(--blue);"></div></div>
+                <div style="font-size:10px; color:var(--text2); margin-top:4px;">95% (Sẵn sàng ngay)</div>
+              </td>
+              <td style="padding: 14px; text-align: center;"><span style="background:rgba(39,174,96,0.1); color:var(--green); padding:4px 8px; border-radius:4px; font-size:11px; font-weight:700;">Xuất sắc</span></td>
+              <td style="padding: 14px; text-align: right;"><button class="btn-continue" style="padding: 4px 10px; font-size: 11px;">Đề xuất bổ nhiệm</button></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                <div style="width:32px;height:32px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;">LA</div>
+                Lan Anh
+              </td>
+              <td style="padding: 14px;">P. Hành chính Nhân sự</td>
+              <td style="padding: 14px;">Trưởng phòng HCNS</td>
+              <td style="padding: 14px;">
+                <div class="progress-bar"><div class="progress-fill" style="width:70%; background: var(--accent);"></div></div>
+                <div style="font-size:10px; color:var(--text2); margin-top:4px;">70% (Dự kiến 6 tháng)</div>
+              </td>
+              <td style="padding: 14px; text-align: center;"><span style="background:rgba(39,174,96,0.1); color:var(--green); padding:4px 8px; border-radius:4px; font-size:11px; font-weight:700;">Giỏi</span></td>
+              <td style="padding: 14px; text-align: right;"><button class="btn-outline" style="padding: 4px 10px; font-size: 11px; color: var(--text);">Xem đào tạo</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- AI EXECUTIVE INSIGHTS -->
+    <div class="widget" style="margin-top: 24px; background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border: none; padding: 32px; border-radius: 24px; position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+      <div style="position: absolute; top: -20px; right: -20px; width: 150px; height: 150px; background: var(--accent); opacity: 0.1; filter: blur(40px);"></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div style="width: 54px; height: 54px; background: rgba(255,255,255,0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; backdrop-filter: blur(8px);">🧠</div>
+          <div>
+            <h3 style="color: #fff; margin-bottom: 2px; font-size: 20px;">AI Executive Analytics Insights</h3>
+            <p style="font-size: 13px; opacity: 0.7;">Phân tích sâu từ mô hình ngôn ngữ lớn (LLM) cho Ban Điều Hành</p>
+          </div>
+        </div>
+        <button class="btn-primary" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);"><i class="fas fa-sync-alt"></i> Làm mới phân tích</button>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        <div style="background: rgba(255,255,255,0.05); padding: 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+          <h4 style="color: var(--orange); font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-rocket"></i> Xu hướng tích cực</h4>
+          <p style="font-size: 14px; line-height: 1.7; opacity: 0.9; color: #e2e8f0;">
+            Khối <strong>Dự án Oil & Gas</strong> duy trì mức độ ứng dụng kỹ năng (L3) đạt <strong>85%</strong>. Phân tích dữ liệu cho thấy đào tạo chuyên sâu về <strong>FIDIC</strong> đã giúp tối ưu hóa 15% chu kỳ thanh quyết toán hợp đồng.
+          </p>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); padding: 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+          <h4 style="color: #38bdf8; font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-shield-alt"></i> Khuyến nghị chiến lược</h4>
+          <p style="font-size: 14px; line-height: 1.7; opacity: 0.9; color: #e2e8f0;">
+            Dự báo rủi ro thiếu hụt kỹ năng <strong>BIM 5D</strong> vào Q4/2026. Đề xuất ưu tiên ngân sách cho Khối <strong>Vận hành</strong> nâng cấp chứng chỉ ISO 9001:2025 để đảm bảo lợi thế cạnh tranh khi đấu thầu quốc tế.
+          </p>
+        </div>
+      </div>
+      <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; opacity: 0.5; text-align: center;">
+        Dữ liệu được phân tích thời gian thực dựa trên 1,500+ điểm dữ liệu từ hệ thống LMS và ERP.
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: LEADERBOARD -->
+  <div class="page" id="page-leaderboard">
+    <div class="page-header">
+      <div>
+        <h1>Bảng xếp hạng</h1>
+        <p>Top học viên xuất sắc nhất tháng 4/2026</p>
+      </div>
+    </div>
+    <div class="lb-full-container" id="lbContainer">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+
+  <!-- PAGE: ACHIEVEMENTS -->
+  <div class="page" id="page-achievements">
+    <div class="page-header">
+      <div>
+        <h1>Thành tích & Huy hiệu</h1>
+        <p>Ghi nhận hành trình học tập của bạn</p>
+      </div>
+    </div>
+    <div class="achievements-container" id="achievementsContainer"></div>
+  </div>
+
+  <!-- OTHER PAGES PLACEHOLDER -->
+  <div class="page" id="page-skills">
+    <div class="page-header">
+      <div>
+        <h1>Phát triển Kỹ năng & Đề xuất Nhu cầu</h1>
+        <p>Xây dựng lộ trình phát triển cá nhân tại Minh Hưng M&C</p>
+      </div>
+    </div>
+
+    <!-- FEATURE: PROPOSE & ROUTE (Smart Learning Needs) -->
+    <div class="propose-widget" style="margin-bottom: 24px;">
+      <div style="position: relative; z-index: 1;">
+        <h3 style="color: #fff; margin-bottom: 8px; font-size: 22px;"><i class="fas fa-sparkles" style="color: var(--orange);"></i> Bạn muốn phát triển kỹ năng nào tiếp theo?</h3>
+        <p style="font-size: 14px; opacity: 0.7; margin-bottom: 24px;">Hệ thống AI sẽ phân tích và gợi ý lộ trình phù hợp nhất với vị trí của bạn tại MHC.</p>
+        
+        <div class="ai-input-wrapper">
+          <input type="text" id="proposeInput" class="ai-input" placeholder="Nhập tên kỹ năng, công nghệ hoặc chứng chỉ mong muốn...">
+          <i class="fas fa-magic" style="position: absolute; right: 24px; top: 50%; transform: translateY(-50%); color: var(--orange); font-size: 18px;"></i>
+        </div>
+
+        <div class="trending-chips">
+          <span style="font-size: 12px; color: rgba(255,255,255,0.4); margin-right: 8px; align-self: center;">Xu hướng:</span>
+          <span class="chip" onclick="selectTrendingChip('Quản lý dự án EPC')">Quản lý dự án EPC</span>
+          <span class="chip" onclick="selectTrendingChip('BIM 5D')">BIM 5D</span>
+          <span class="chip" onclick="selectTrendingChip('Hợp đồng FIDIC')">Hợp đồng FIDIC</span>
+          <span class="chip" onclick="selectTrendingChip('Kỹ năng Đàm phán')">Kỹ năng Đàm phán</span>
+        </div>
+      </div>
+
+      <!-- SMART MATCHING CAROUSEL -->
+      <div id="smartSuggestions" style="display: none; margin-top: 32px; position: relative; z-index: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h4 style="font-size: 14px; color: rgba(255,255,255,0.8); font-weight: 500;">Gợi ý từ kho tài nguyên MHC:</h4>
+          <button class="btn-link" style="color: var(--orange); font-size: 12px;" onclick="document.getElementById('proposalModal').classList.add('active')">Không tìm thấy? Gửi đề xuất mới <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="carousel-container" id="suggestionCarousel" style="display: flex; gap: 16px; overflow-x: auto; padding: 10px 0;">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="widget span-2">
+        <div class="widget-header">
+          <h3><i class="fas fa-history"></i> Lịch sử Đề xuất & Tiến độ Xử lý</h3>
+          <div style="font-size: 11px; color: var(--text2);">Tự động hóa luồng phê duyệt cấp Quản lý & Admin</div>
+        </div>
+        <div style="overflow-x: auto; margin-top: 15px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+            <thead>
+              <tr style="background: var(--bg3); border-bottom: 2px solid var(--border);">
+                <th style="padding: 14px;">Chủ đề đề xuất</th>
+                <th style="padding: 14px;">Ngày gửi</th>
+                <th style="padding: 14px;">Xác nhận Quản lý</th>
+                <th style="padding: 14px;">Trạng thái Admin</th>
+                <th style="padding: 14px; text-align: right;">Thông báo</th>
+              </tr>
+            </thead>
+            <tbody id="proposalTrackingTable">
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 14px; font-weight: 600;">Kỹ năng Đấu thầu quốc tế</td>
+                <td style="padding: 14px;">02/05/2026</td>
+                <td style="padding: 14px;"><span style="color: var(--green); font-weight: 600;"><i class="fas fa-check-circle"></i> Đã duyệt</span></td>
+                <td style="padding: 14px;"><span class="status-badge processing">Admin đang chuẩn bị khóa học</span></td>
+                <td style="padding: 14px; text-align: right; color: var(--text2);">Dự kiến: 3 ngày</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 14px; font-weight: 600;">Chứng chỉ PMP (Dầu khí)</td>
+                <td style="padding: 14px;">28/04/2026</td>
+                <td style="padding: 14px;"><span style="color: var(--green); font-weight: 600;"><i class="fas fa-check-circle"></i> Đã duyệt</span></td>
+                <td style="padding: 14px;"><span class="status-badge done">Đã có khóa học</span></td>
+                <td style="padding: 14px; text-align: right;"><button class="btn-continue" style="padding: 4px 10px; font-size: 11px;">Học ngay</button></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 14px; font-weight: 600;">Kỹ năng Soft Skills cho PM</td>
+                <td style="padding: 14px;">25/04/2026</td>
+                <td style="padding: 14px;"><span style="color: var(--red); font-weight: 600;"><i class="fas fa-times-circle"></i> Từ chối</span></td>
+                <td style="padding: 14px;"><span class="status-badge pending" style="opacity: 0.5;">Đã đóng</span></td>
+                <td style="padding: 14px; text-align: right; font-size: 11px; color: var(--red);">Nhu cầu chưa cấp thiết</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="widget">
+        <div class="widget-header"><h3><i class="fas fa-chart-pie"></i> Tỉ lệ Kỹ năng sở hữu</h3></div>
+        <canvas id="skillsRadarChart" height="250"></canvas>
+      </div>
+    </div>
+
+    <div class="skills-container" id="skillsContainer" style="margin-top: 24px;"></div>
+  </div>
+
+  <!-- MODAL: NEW LEARNING PROPOSAL (Modernized) -->
+  <div class="modal-overlay" id="proposalModal">
+    <div class="modern-modal">
+      <div class="modal-head-premium">
+        <h2>Đề xuất Nhu cầu Học tập mới</h2>
+        <p>Gửi yêu cầu đào tạo chuyên biệt để nâng cao năng lực cá nhân</p>
+        <button class="close-modal-btn" onclick="document.getElementById('proposalModal').classList.remove('active')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body-premium">
+        <div class="input-group">
+          <label>Chủ đề/Kỹ năng mong muốn *</label>
+          <input type="text" id="propTitle" class="modern-input" placeholder="Vd: Quản trị Rủi ro Tài chính trong EPC...">
+        </div>
+        
+        <div class="input-group">
+          <label>Lý do cần thiết cho công việc *</label>
+          <textarea id="propReason" class="modern-input" placeholder="Mô tả mục tiêu và ứng dụng thực tế..." style="height: 100px; resize: none;"></textarea>
+        </div>
+
+        <div class="input-group">
+          <label>Mức độ ưu tiên</label>
+          <div class="priority-selector">
+            <label class="priority-opt">
+              <input type="radio" name="priority" value="low" checked>
+              <div class="priority-box"><i class="fas fa-clock"></i> Bình thường</div>
+            </label>
+            <label class="priority-opt">
+              <input type="radio" name="priority" value="high">
+              <div class="priority-box urgent"><i class="fas fa-fire"></i> Cấp bách</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-info-box">
+          <i class="fas fa-info-circle" style="color: var(--orange); margin-top: 2px;"></i>
+          <div>Yêu cầu này sẽ được tự động phân luồng đến <strong>Quản lý trực tiếp</strong> và <strong>Ban Đào tạo (Admin)</strong> để xét duyệt ngân sách.</div>
+        </div>
+
+        <button class="btn-primary" style="width: 100%; justify-content: center; height: 48px; border-radius: 14px; font-size: 15px;" onclick="submitNewProposal()">
+          <i class="fas fa-paper-plane"></i> Gửi đề xuất phê duyệt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-live">
+    <div class="page-header"><div><h1>Học trực tuyến</h1><p>Tham gia lớp học LIVE cùng giảng viên</p></div></div>
+    <div class="live-container" id="liveContainer">
+      <div class="live-card">
+        <div class="live-thumb" style="background: #1e2536;">
+          <div class="live-badge"><i class="fas fa-circle"></i> Trực tiếp</div>
+          <i class="fas fa-chalkboard-teacher" style="color: #4facfe;"></i>
+        </div>
+        <div class="live-body">
+          <div class="course-title">Kỹ năng Đàm phán Hợp đồng Quốc tế</div>
+          <div class="course-meta"><span><i class="fas fa-user"></i> Mr. David Smith</span></div>
+          <button class="btn-continue" style="width: 100%; margin-top: 12px; background: var(--red); border-color: var(--red);">Vào lớp ngay</button>
+        </div>
+      </div>
+      <div class="live-card">
+        <div class="live-thumb" style="background: #1e2536;">
+          <div class="live-badge" style="background: var(--text2);"><i class="fas fa-clock"></i> 14:00 Ngày mai</div>
+          <i class="fas fa-shield-alt" style="color: var(--green);"></i>
+        </div>
+        <div class="live-body">
+          <div class="course-title">An toàn Vệ sinh Lao động Định kỳ</div>
+          <div class="course-meta"><span><i class="fas fa-user"></i> P. QHSE</span></div>
+          <button class="btn-outline" style="width: 100%; margin-top: 12px;">Đăng ký nhắc nhở</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page" id="page-users">
+    <div class="page-header"><div><h1>Quản lý người dùng</h1></div></div>
+    <div class="users-container" id="usersContainer"></div>
+  </div>
+  <div class="page" id="page-settings">
+    <div class="page-header"><div><h1>Cài đặt</h1></div></div>
+  </div>
+
+  <!-- COURSE VIEW PAGE -->
+  <div id="page-course-view" class="page">
+    <div class="page-header">
+      <div class="ph-title">
+        <button class="btn-link" onclick="switchPage('courses')" style="padding:0; margin-right: 12px; font-size: 20px;"><i class="fas fa-arrow-left"></i></button>
+        <h1 id="cv-title">Quản lý Dự án EPC (Dầu khí & Năng lượng)</h1>
+      </div>
+    </div>
+    <div class="course-view-grid">
+      <!-- Left: Video Player -->
+      <div class="cv-left">
+        <div class="cv-player">
+          <div class="cv-video-placeholder">
+            <i class="fas fa-play-circle" style="font-size: 64px; color: rgba(255,255,255,0.8); cursor: pointer;"></i>
+            <div style="margin-top: 16px; font-size: 18px; font-weight: 500;">Bấm để xem bài giảng</div>
+          </div>
+        </div>
+        <div class="cv-content">
+          <h2 id="cv-lesson-title" style="margin-bottom: 8px;">Bài 1: Tổng quan về Hợp đồng EPC</h2>
+          <div style="color: var(--text2); font-size: 14px; margin-bottom: 24px;">Giảng viên: Nguyễn Chuyên Gia • Cập nhật: Tháng 4/2026</div>
+          <div class="cv-tabs">
+            <button class="cv-tab active">Mô tả</button>
+            <button class="cv-tab">Tài liệu (2)</button>
+            <button class="cv-tab">Thảo luận (15)</button>
+          </div>
+          <div class="cv-tab-content">
+            <p>Khóa học cung cấp kiến thức nền tảng về quản lý dự án theo chuẩn EPC (Engineering, Procurement and Construction), đặc biệt áp dụng cho ngành công nghiệp và năng lượng.</p>
+            <p>Nội dung bài học bao gồm:</p>
+            <ul>
+              <li>Định nghĩa và đặc điểm của hợp đồng EPC.</li>
+              <li>Phân tích rủi ro và phân chia trách nhiệm.</li>
+              <li>Các giai đoạn chính: Thiết kế, Mua sắm, Thi công.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Syllabus -->
+      <div class="cv-right">
+        <div class="cv-syllabus-header">
+          <h3 style="font-size: 16px;">Nội dung khóa học</h3>
+          <div style="font-size: 13px; color: var(--text2); margin-top: 4px;">Tiến độ: 2/5 bài (40%)</div>
+          <div class="progress-bar" style="margin-top: 8px;"><div class="progress-fill" style="width: 40%"></div></div>
+        </div>
+        <div class="cv-syllabus-list">
+          <div class="cv-chapter">
+            <div class="cv-chap-title">Chương 1: Giới thiệu chung</div>
+            <div class="cv-lesson done active">
+              <div class="cv-ls-icon"><i class="fas fa-check-circle" style="color: var(--green);"></i></div>
+              <div class="cv-ls-info">
+                <div class="cv-ls-name">Bài 1: Tổng quan về Hợp đồng EPC</div>
+                <div class="cv-ls-time"><i class="fas fa-play-circle"></i> 15:20</div>
+              </div>
+            </div>
+            <div class="cv-lesson done">
+              <div class="cv-ls-icon"><i class="fas fa-check-circle" style="color: var(--green);"></i></div>
+              <div class="cv-ls-info">
+                <div class="cv-ls-name">Bài 2: Phân tích rủi ro trong EPC</div>
+                <div class="cv-ls-time"><i class="fas fa-play-circle"></i> 22:15</div>
+              </div>
+            </div>
+          </div>
+          <div class="cv-chapter">
+            <div class="cv-chap-title">Chương 2: Triển khai dự án</div>
+            <div class="cv-lesson">
+              <div class="cv-ls-icon"><i class="far fa-circle" style="color: var(--text2);"></i></div>
+              <div class="cv-ls-info">
+                <div class="cv-ls-name">Bài 3: Quản lý thiết kế (Engineering)</div>
+                <div class="cv-ls-time"><i class="fas fa-play-circle"></i> 30:00</div>
+              </div>
+            </div>
+            <div class="cv-lesson locked">
+              <div class="cv-ls-icon"><i class="fas fa-lock" style="color: var(--text2);"></i></div>
+              <div class="cv-ls-info">
+                <div class="cv-ls-name">Bài 4: Quản lý mua sắm (Procurement)</div>
+                <div class="cv-ls-time"><i class="fas fa-play-circle"></i> 25:40</div>
+              </div>
+            </div>
+            <div class="cv-lesson locked">
+              <div class="cv-ls-icon"><i class="fas fa-lock" style="color: var(--text2);"></i></div>
+              <div class="cv-ls-info">
+                <div class="cv-ls-name">Bài 5: Quản lý thi công (Construction)</div>
+                <div class="cv-ls-time"><i class="fas fa-play-circle"></i> 45:10</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 24px;">
+          <button class="btn-primary" style="width: 100%; justify-content: center; background: var(--orange);" onclick="switchPage('quiz')">
+            <i class="fas fa-clipboard-check"></i> Làm bài kiểm tra (Quiz)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ PAGE -->
+  <div id="page-quiz" class="page">
+    <div class="page-header" style="justify-content: center; position: relative;">
+      <button class="btn-link" onclick="switchPage('course-view')" style="position: absolute; left: 0; padding: 0; font-size: 20px;"><i class="fas fa-times"></i> Thoát</button>
+      <div class="ph-title" style="text-align: center;">
+        <h1 style="font-size: 20px;">Bài kiểm tra: Quản lý Dự án EPC</h1>
+        <div style="font-size: 14px; color: var(--text2); margin-top: 4px;">Câu hỏi 1 / 10</div>
+      </div>
+      <div class="quiz-timer" style="position: absolute; right: 0; display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--red); background: rgba(229,53,53,0.1); padding: 8px 16px; border-radius: 20px;">
+        <i class="fas fa-clock"></i> 14:59
+      </div>
+    </div>
+    
+    <div class="quiz-container">
+      <div class="quiz-progress-bar">
+        <div class="progress-fill" style="width: 10%; background: var(--orange);"></div>
+      </div>
+      <div class="quiz-question-box">
+        <h2 style="font-size: 22px; line-height: 1.5; margin-bottom: 32px;">1. Trong mô hình hợp đồng EPC, chữ "P" (Procurement) đại diện cho công đoạn nào?</h2>
+        
+        <div class="quiz-options">
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="A">
+            <span class="quiz-opt-text">A. Lập kế hoạch (Planning)</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="B">
+            <span class="quiz-opt-text">B. Mua sắm vật tư, thiết bị (Procurement)</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="C">
+            <span class="quiz-opt-text">C. Quản lý dự án (Project Management)</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="D">
+            <span class="quiz-opt-text">D. Xin giấy phép (Permitting)</span>
+          </label>
+        </div>
+      </div>
+      
+      <div class="quiz-footer">
+        <button class="btn-outline" disabled><i class="fas fa-arrow-left"></i> Câu trước</button>
+        <button class="btn-primary" onclick="showQuizResult()">Nộp bài <i class="fas fa-check"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: ADMIN SYSTEM (Comprehensive Management) -->
+  <div class="page" id="page-admin">
+    <div class="page-header">
+      <div>
+        <h1>Hệ thống Quản trị (LMS Admin)</h1>
+        <p>Số hóa và tối ưu quy trình đào tạo doanh nghiệp Minh Hưng M&C</p>
+      </div>
+      <div class="admin-actions" style="display:flex; gap:12px;">
+         <button class="btn-outline" style="color: var(--text); background: var(--bg2);"><i class="fas fa-sync"></i> Đồng bộ ERP</button>
+         <button class="btn-primary" onclick="alert('Đã lưu mọi thay đổi hệ thống!')"><i class="fas fa-save"></i> Lưu cấu hình</button>
+      </div>
+    </div>
+
+    <!-- ADMIN SUB-TABS (Navigation within Admin) -->
+    <div class="admin-tabs" id="adminTabs">
+      <button class="admin-tab active" data-admin-tab="overview"><i class="fas fa-chart-line"></i> 1. Tổng quát</button>
+      <button class="admin-tab" data-admin-tab="users"><i class="fas fa-users-cog"></i> 2. Tổ chức & Người dùng</button>
+      <button class="admin-tab" data-admin-tab="content"><i class="fas fa-book-medical"></i> 3. Nội dung & Lộ trình</button>
+      <button class="admin-tab" data-admin-tab="virtual"><i class="fas fa-broadcast-tower"></i> 4. Đào tạo trực tuyến</button>
+      <button class="admin-tab" data-admin-tab="analytics"><i class="fas fa-file-medical-alt"></i> 5. Báo cáo & Phân tích</button>
+      <button class="admin-tab" data-admin-tab="settings"><i class="fas fa-cogs"></i> 6. Cấu hình & UX</button>
+    </div>
+
+    <!-- SECTION 1: EXECUTIVE DASHBOARD -->
+    <div class="admin-section active" id="admin-overview">
+       <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+             <div class="kpi-icon blue"><i class="fas fa-user-graduate"></i></div>
+             <div class="kpi-info">
+                <div class="kpi-value">1,248</div>
+                <div class="kpi-label">Tổng học viên</div>
+                <div class="kpi-change up"><i class="fas fa-circle" style="font-size: 8px; color: var(--green); margin-right: 4px;"></i> 124 Đang Online</div>
+             </div>
+          </div>
+          <div class="admin-kpi-card">
+             <div class="kpi-icon orange"><i class="fas fa-layer-group"></i></div>
+             <div class="kpi-info">
+                <div class="kpi-value">84</div>
+                <div class="kpi-label">Khóa học hiện có</div>
+                <div class="kpi-change up"><i class="fas fa-arrow-up"></i> +6 Khóa học mới</div>
+             </div>
+          </div>
+          <div class="admin-kpi-card">
+             <div class="kpi-icon green"><i class="fas fa-check-double"></i></div>
+             <div class="kpi-info">
+                <div class="kpi-value">78.5%</div>
+                <div class="kpi-label">Tỷ lệ hoàn thành (Avg)</div>
+                <div class="kpi-change up"><i class="fas fa-arrow-up"></i> +4.2% Tháng này</div>
+             </div>
+          </div>
+       </div>
+
+       <div class="dashboard-grid">
+          <div class="widget span-2">
+             <div class="widget-header">
+                <h3><i class="fas fa-chart-area"></i> Tốc độ học tập & Tương tác (Thời gian thực)</h3>
+                <select class="chart-select"><option>Tuần này</option><option>Tháng này</option></select>
+             </div>
+             <canvas id="adminTrendChart" height="200"></canvas>
+          </div>
+          <div class="widget">
+             <div class="widget-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Cảnh báo & Tác vụ chờ</h3>
+             </div>
+             <div class="deadline-list">
+                <div class="deadline-item urgent">
+                   <div class="deadline-dot"></div>
+                   <div class="deadline-info">
+                      <div class="deadline-course">12 bài thi tự luận chờ chấm điểm</div>
+                      <div class="deadline-date">P. Quản lý Dự án EPC</div>
+                   </div>
+                   <button class="btn-link">Xử lý</button>
+                </div>
+                <div class="deadline-item warning">
+                   <div class="deadline-dot"></div>
+                   <div class="deadline-info">
+                      <div class="deadline-course">Chứng chỉ HSE sắp hết hạn (45 nv)</div>
+                      <div class="deadline-date">Khối Dự án thực địa</div>
+                   </div>
+                   <button class="btn-link">Nhắc nhở</button>
+                </div>
+                <div class="deadline-item normal">
+                   <div class="deadline-dot"></div>
+                   <div class="deadline-info">
+                      <div class="deadline-course">5 đề xuất nhu cầu học tập mới</div>
+                      <div class="deadline-date">Đang chờ Admin phê duyệt</div>
+                   </div>
+                   <button class="btn-link">Xem</button>
+                </div>
+             </div>
+          </div>
+       </div>
+    </div>
+
+    <!-- SECTION 2: ORGANIZATION & USER -->
+    <div class="admin-section" id="admin-users">
+       <div class="dashboard-grid">
+          <div class="widget">
+             <div class="widget-header">
+                <h3><i class="fas fa-sitemap"></i> Cấu trúc Tổ chức (Digital Org Chart)</h3>
+                <div style="display:flex; gap:8px;">
+                   <button class="btn-link" title="Mở rộng tất cả"><i class="fas fa-expand-arrows-alt"></i></button>
+                   <button class="btn-link"><i class="fas fa-plus-circle"></i></button>
+                </div>
+             </div>
+             <div class="dept-tree">
+                <div class="tree-node parent"><i class="fas fa-university"></i> Minh Hưng M&C Group</div>
+                
+                <div class="tree-group">
+                   <div class="tree-node parent sub"><i class="fas fa-chevron-down"></i> <i class="fas fa-building"></i> Khối Văn phòng</div>
+                   <div class="tree-node child active"><i class="fas fa-angle-right"></i> P. Nhân sự - Hành chính</div>
+                   <div class="tree-node child"><i class="fas fa-angle-right"></i> P. Tài chính - Kế toán</div>
+                   <div class="tree-node child"><i class="fas fa-angle-right"></i> P. Đấu thầu & PTDA</div>
+                </div>
+
+                <div class="tree-group">
+                   <div class="tree-node parent sub"><i class="fas fa-chevron-right"></i> <i class="fas fa-hard-hat"></i> Khối Dự án / Công trường</div>
+                </div>
+
+                <div class="tree-group">
+                   <div class="tree-node parent sub"><i class="fas fa-chevron-right"></i> <i class="fas fa-gas-pump"></i> Khối Dầu khí (Oil & Gas)</div>
+                </div>
+             </div>
+          </div>
+
+          <div class="widget span-2">
+             <div class="widget-header">
+                <h3><i class="fas fa-users-cog"></i> Quản trị Nhân sự & Khung năng lực</h3>
+                <div style="display:flex; gap: 8px;">
+                   <button class="btn-continue" style="background: var(--bg3); color: var(--text); border-color: var(--border);"><i class="fas fa-filter"></i> Bộ lọc</button>
+                   <button class="btn-continue" style="background: var(--green); color: #fff; border:none;"><i class="fas fa-file-export"></i> Xuất Excel</button>
+                   <button class="btn-primary" onclick="alert('Mở form thêm nhân sự mới')"><i class="fas fa-plus"></i> Thêm nhân sự</button>
+                </div>
+             </div>
+             <div style="overflow-x: auto;">
+                <table style="width:100%; border-collapse: collapse; font-size:13px; text-align: left;">
+                   <thead>
+                      <tr style="border-bottom: 2px solid var(--border); background: var(--bg3);">
+                         <th style="padding:14px;">Họ tên / ID</th>
+                         <th style="padding:14px;">Chức vụ / Khối</th>
+                         <th style="padding:14px;">Trạng thái</th>
+                         <th style="padding:14px;">Năng lực (Matching)</th>
+                         <th style="padding:14px; text-align:right;">Thao tác</th>
+                      </tr>
+                   </thead>
+                   <tbody>
+                      <tr style="border-bottom: 1px solid var(--border);">
+                         <td style="padding:14px;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                               <div class="user-avatar-sm" style="width:30px; height:30px; font-size:10px;">NT</div>
+                               <div><strong>Nguyễn Thành</strong><br><span style="font-size:11px; color:var(--text2);">MHC-00124</span></div>
+                            </div>
+                         </td>
+                         <td style="padding:14px;">Kỹ sư trưởng<br><span style="font-size:11px; color:var(--text2);">Khối Dự án (Năng lượng)</span></td>
+                         <td style="padding:14px;"><span class="status-badge done" style="background:rgba(39,174,96,0.1); color:var(--green);">Đang hoạt động</span></td>
+                         <td style="padding:14px;">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                               <div class="progress-bar" style="width:60px; height:4px;"><div class="progress-fill" style="width:85%;"></div></div>
+                               <span style="font-size:11px; font-weight:700;">85%</span>
+                            </div>
+                         </td>
+                         <td style="padding:14px; text-align:right;">
+                            <button class="btn-link" title="Xem Transcript"><i class="fas fa-address-card"></i></button>
+                            <button class="btn-link" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                         </td>
+                      </tr>
+                      <tr style="border-bottom: 1px solid var(--border);">
+                         <td style="padding:14px;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                               <div class="user-avatar-sm" style="width:30px; height:30px; font-size:10px; background:var(--orange);">MD</div>
+                               <div><strong>Minh Đức</strong><br><span style="font-size:11px; color:var(--text2);">MHC-00452</span></div>
+                            </div>
+                         </td>
+                         <td style="padding:14px;">P. Quản lý Dự án<br><span style="font-size:11px; color:var(--text2);">Khối Văn phòng</span></td>
+                         <td style="padding:14px;"><span class="status-badge processing" style="background:rgba(245,160,0,0.1); color:var(--orange);">Đang học</span></td>
+                         <td style="padding:14px;">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                               <div class="progress-bar" style="width:60px; height:4px;"><div class="progress-fill" style="width:62%;"></div></div>
+                               <span style="font-size:11px; font-weight:700;">62%</span>
+                            </div>
+                         </td>
+                         <td style="padding:14px; text-align:right;">
+                            <button class="btn-link"><i class="fas fa-address-card"></i></button>
+                            <button class="btn-link"><i class="fas fa-edit"></i></button>
+                         </td>
+                      </tr>
+                   </tbody>
+                </table>
+             </div>
+             <div class="modal-info-box" style="margin-top:20px; background: rgba(26,77,160,0.05); border-color: rgba(26,77,160,0.2);">
+                <i class="fas fa-lightbulb" style="color: var(--blue);"></i>
+                <div><strong>Gợi ý thông minh:</strong> Có 15 nhân viên trong Khối Dự án đang thiếu kỹ năng <strong>"Hợp đồng FIDIC"</strong> cần thiết cho dự án Q3. <a href="#" style="color:var(--blue); font-weight:600;">Gán lộ trình học ngay</a>.</div>
+             </div>
+          </div>
+       </div>
+    </div>
+
+    <!-- SECTION 3: CONTENT & COURSE -->
+    <div class="admin-section" id="admin-content">
+       <div class="builder-grid">
+          <div class="builder-main">
+             <div class="widget-header">
+                <h3><i class="fas fa-magic"></i> Course Architect & Lesson Builder</h3>
+                <div style="display:flex; gap:10px;">
+                   <button class="btn-outline" style="color:var(--text); border-color:var(--border); background:var(--bg2);"><i class="fas fa-eye"></i> Preview</button>
+                   <button class="btn-primary" style="background:var(--green);"><i class="fas fa-rocket"></i> Xuất bản khóa học</button>
+                </div>
+             </div>
+             
+             <div style="background: var(--bg3); border: 2px dashed var(--border); border-radius: 20px; padding: 40px; text-align:center; margin-bottom: 24px; transition: 0.3s; position: relative; overflow: hidden;">
+                <div style="position: absolute; top:0; left:0; width:100%; height:4px; background: var(--blue); opacity: 0.5;"></div>
+                <div style="display:flex; justify-content:center; gap:32px; margin-bottom:20px;">
+                   <div class="upload-type-btn" style="text-align:center; cursor:pointer;">
+                      <div style="width:50px; height:50px; border-radius:12px; background:rgba(59,130,246,0.1); color:var(--blue); display:flex; align-items:center; justify-content:center; font-size:24px; margin: 0 auto 10px;"><i class="fas fa-file-video"></i></div>
+                      <span style="font-size:12px; font-weight:700;">Video (4K)</span>
+                   </div>
+                   <div class="upload-type-btn" style="text-align:center; cursor:pointer;">
+                      <div style="width:50px; height:50px; border-radius:12px; background:rgba(239,68,68,0.1); color:var(--red); display:flex; align-items:center; justify-content:center; font-size:24px; margin: 0 auto 10px;"><i class="fas fa-file-pdf"></i></div>
+                      <span style="font-size:12px; font-weight:700;">PDF Library</span>
+                   </div>
+                   <div class="upload-type-btn" style="text-align:center; cursor:pointer;">
+                      <div style="width:50px; height:50px; border-radius:12px; background:rgba(245,160,0,0.1); color:var(--orange); display:flex; align-items:center; justify-content:center; font-size:24px; margin: 0 auto 10px;"><i class="fas fa-box-open"></i></div>
+                      <span style="font-size:12px; font-weight:700;">SCORM/AICC</span>
+                   </div>
+                   <div class="upload-type-btn" style="text-align:center; cursor:pointer;">
+                      <div style="width:50px; height:50px; border-radius:12px; background:rgba(0,161,241,0.1); color:#00a1f1; display:flex; align-items:center; justify-content:center; font-size:24px; margin: 0 auto 10px;"><i class="fas fa-link"></i></div>
+                      <span style="font-size:12px; font-weight:700;">External Link</span>
+                   </div>
+                </div>
+                <h4 style="font-size:15px; margin-bottom:8px;">Kéo thả học liệu vào đây</h4>
+                <p style="font-size:12px; color:var(--text2);">Dung lượng tối đa 2GB per file. Tự động tối ưu streaming cho mobile.</p>
+                <button class="btn-primary" style="margin: 20px auto 0; background: var(--accent); padding: 8px 24px;">Chọn tệp từ thư viện</button>
+             </div>
+             
+             <div class="syllabus-builder-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h4 style="font-size:15px;"><i class="fas fa-list-ul"></i> Cấu trúc chương trình học</h4>
+                <span style="font-size:12px; color:var(--text2);">4 bài học • 1 bài thi • 2 tài liệu</span>
+             </div>
+
+             <div class="builder-list" id="builderList">
+                <div class="lesson-item-ui">
+                   <div class="drag-handle" style="cursor:grab; padding: 0 10px;"><i class="fas fa-grip-vertical" style="color:var(--text2);"></i></div>
+                   <div class="lesson-type-icon" style="color:var(--blue); font-size:18px;"><i class="fas fa-play-circle"></i></div>
+                   <div class="lesson-main-info" style="flex:1; margin-left:12px;">
+                      <div style="font-weight:700; font-size:14px;">Bài 1: Tổng quan quy trình EPC tại MHC</div>
+                      <div style="font-size:11px; color:var(--text2);">Video • 15:30 • Trạng thái: Sẵn sàng</div>
+                   </div>
+                   <div class="lesson-actions-ui">
+                      <button class="btn-link"><i class="fas fa-cog"></i></button>
+                      <button class="btn-link" style="color:var(--red);"><i class="fas fa-trash-alt"></i></button>
+                   </div>
+                </div>
+                <div class="lesson-item-ui">
+                   <div class="drag-handle" style="cursor:grab; padding: 0 10px;"><i class="fas fa-grip-vertical" style="color:var(--text2);"></i></div>
+                   <div class="lesson-type-icon" style="color:var(--green); font-size:18px;"><i class="fas fa-file-invoice"></i></div>
+                   <div class="lesson-main-info" style="flex:1; margin-left:12px;">
+                      <div style="font-weight:700; font-size:14px;">Tài liệu: Quy trình phối hợp Khối Văn phòng - Công trường</div>
+                      <div style="font-size:11px; color:var(--text2);">PDF • 12 Trang • Downloadable</div>
+                   </div>
+                   <div class="lesson-actions-ui">
+                      <button class="btn-link"><i class="fas fa-cog"></i></button>
+                      <button class="btn-link" style="color:var(--red);"><i class="fas fa-trash-alt"></i></button>
+                   </div>
+                </div>
+                <div class="lesson-item-ui" style="border-left: 4px solid var(--orange);">
+                   <div class="drag-handle" style="cursor:grab; padding: 0 10px;"><i class="fas fa-grip-vertical" style="color:var(--text2);"></i></div>
+                   <div class="lesson-type-icon" style="color:var(--orange); font-size:18px;"><i class="fas fa-clipboard-check"></i></div>
+                   <div class="lesson-main-info" style="flex:1; margin-left:12px;">
+                      <div style="font-weight:700; font-size:14px;">Bài kiểm tra cuối khóa (Final Assessment)</div>
+                      <div style="font-size:11px; color:var(--text2);">Quiz • 20 câu hỏi • Ngẫu nhiên từ Quiz Bank</div>
+                   </div>
+                   <div class="lesson-actions-ui">
+                      <button class="btn-link"><i class="fas fa-edit"></i></button>
+                      <button class="btn-link" style="color:var(--red);"><i class="fas fa-trash-alt"></i></button>
+                   </div>
+                </div>
+             </div>
+          </div>
+
+          <div class="builder-sidebar">
+             <div class="widget" style="padding: 20px; margin-bottom:20px; border-radius: 20px;">
+                <h4 style="font-size:14px; margin-bottom:16px; display:flex; align-items:center; gap:8px;"><i class="fas fa-project-diagram" style="color:var(--blue);"></i> Lộ trình & Điều kiện</h4>
+                <div class="setting-item" style="margin-bottom:16px;">
+                   <label style="display:block; font-size:12px; font-weight:600; margin-bottom:8px;">Kiểu mở khóa bài học</label>
+                   <div class="custom-radio-group" style="display:flex; gap:8px;">
+                      <label class="radio-tag active" style="background:var(--accent); color:#fff; padding:4px 12px; border-radius:20px; font-size:11px; cursor:pointer;"><input type="radio" name="unlock" checked style="display:none;"> <span>Tuần tự</span></label>
+                      <label class="radio-tag" style="background:var(--bg3); color:var(--text2); padding:4px 12px; border-radius:20px; font-size:11px; cursor:pointer;"><input type="radio" name="unlock" style="display:none;"> <span>Tự do</span></label>
+                   </div>
+                </div>
+                <div class="setting-item">
+                   <label style="display:block; font-size:12px; font-weight:600; margin-bottom:8px;">Điều kiện hoàn thành</label>
+                   <div style="display:flex; flex-direction:column; gap:8px;">
+                      <label style="font-size:12px; display:flex; align-items:center; gap:8px;"><input type="checkbox" checked> Xem ít nhất 90% video</label>
+                      <label style="font-size:12px; display:flex; align-items:center; gap:8px;"><input type="checkbox" checked> Đạt tối thiểu 80% điểm Quiz</label>
+                   </div>
+                </div>
+             </div>
+
+             <div class="widget" style="padding: 20px; border-radius: 20px;">
+                <h4 style="font-size:14px; margin-bottom:16px; display:flex; align-items:center; gap:8px;"><i class="fas fa-brain" style="color:var(--orange);"></i> Ngân hàng câu hỏi</h4>
+                <div style="background:var(--bg3); padding:12px; border-radius:12px; margin-bottom:16px;">
+                   <div style="font-size:11px; color:var(--text2); margin-bottom:4px;">Danh mục: Kỹ thuật xây lắp</div>
+                   <div style="font-weight:700; font-size:13px;">145 Câu hỏi sẵn có</div>
+                </div>
+                <button class="btn-primary" style="width:100%; justify-content:center; height:40px; font-size:13px;"><i class="fas fa-plus-circle"></i> Quản lý Quiz Bank</button>
+             </div>
+          </div>
+       </div>
+    </div>
+
+    <!-- SECTION 4: VIRTUAL CLASSROOM & EVENTS -->
+    <div class="admin-section" id="admin-virtual">
+       <div class="dashboard-grid">
+          <div class="widget span-2">
+             <div class="widget-header">
+                <h3><i class="fas fa-calendar-check"></i> Điều phối Đào tạo tập trung (Training Orchestrator)</h3>
+                <div style="display:flex; gap:10px;">
+                   <button class="btn-outline" style="color:var(--text); background:var(--bg2);"><i class="fas fa-filter"></i> Lọc theo Giảng viên</button>
+                   <button class="btn-primary"><i class="fas fa-plus"></i> Lên lịch buổi học mới</button>
+                </div>
+             </div>
+             <div class="admin-calendar-wrapper">
+                <div class="cal-controls" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding:0 10px;">
+                   <div style="font-weight:700; font-size:16px;">Tháng 05, 2026</div>
+                   <div style="display:flex; gap:12px;">
+                      <button class="btn-link"><i class="fas fa-chevron-left"></i></button>
+                      <button class="btn-link"><i class="fas fa-chevron-right"></i></button>
+                   </div>
+                </div>
+                <div class="admin-calendar">
+                   <!-- Headers -->
+                   <div class="cal-day-header">Thứ 2</div><div class="cal-day-header">Thứ 3</div><div class="cal-day-header">Thứ 4</div><div class="cal-day-header">Thứ 5</div><div class="cal-day-header">Thứ 6</div><div class="cal-day-header">Thứ 7</div><div class="cal-day-header">CN</div>
+                   <!-- Days -->
+                   <div class="cal-day-cell">27</div><div class="cal-day-cell">28</div><div class="cal-day-cell">29</div><div class="cal-day-cell">30</div><div class="cal-day-cell">1</div><div class="cal-day-cell">2</div><div class="cal-day-cell">3<div class="cal-event-dot"></div></div>
+                   <div class="cal-day-cell">4</div><div class="cal-day-cell">5</div><div class="cal-day-cell">6</div><div class="cal-day-cell">7</div><div class="cal-day-cell">8</div><div class="cal-day-cell">9</div><div class="cal-day-cell">10<div class="cal-event-dot" style="background:var(--blue);"></div></div>
+                   <div class="cal-day-cell active">11<div class="cal-event-dot" style="background:var(--accent);"></div><div class="cal-event-label" style="background:var(--blue);">15:00 - FIDIC</div></div>
+                   <div class="cal-day-cell">12</div><div class="cal-day-cell">13</div><div class="cal-day-cell">14</div><div class="cal-day-cell">15</div><div class="cal-day-cell">16<div class="cal-event-dot" style="background:var(--orange);"></div></div><div class="cal-day-cell">17</div>
+                </div>
+             </div>
+             
+             <div class="upcoming-sessions" style="margin-top:24px;">
+                <h4 style="font-size:14px; margin-bottom:12px;">Buổi học hôm nay</h4>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                   <div class="session-mini-card" style="background:var(--bg3); border-radius:12px; padding:12px; border-left:4px solid var(--blue); display:flex; justify-content:space-between; align-items:center;">
+                      <div>
+                         <div style="font-weight:700; font-size:13px;">Kỹ năng Đàm phán Hợp đồng</div>
+                         <div style="font-size:11px; color:var(--text2);"><i class="fas fa-clock"></i> 15:00 - 17:00 • Giảng viên: Nguyễn Văn A</div>
+                      </div>
+                      <button class="btn-primary" style="padding:4px 12px; font-size:11px;">Vào Live</button>
+                   </div>
+                   <div class="session-mini-card" style="background:var(--bg3); border-radius:12px; padding:12px; border-left:4px solid var(--orange); display:flex; justify-content:space-between; align-items:center;">
+                      <div>
+                         <div style="font-weight:700; font-size:13px;">An toàn lao động HSE (Offline)</div>
+                         <div style="font-size:11px; color:var(--text2);"><i class="fas fa-map-marker-alt"></i> P. Họp tầng 4 • 09:00 - 11:00</div>
+                      </div>
+                      <span class="status-badge done" style="font-size:10px;">Đã xong</span>
+                   </div>
+                </div>
+             </div>
+          </div>
+
+          <div class="widget">
+             <div class="widget-header">
+                <h3><i class="fas fa-plug"></i> Integration Hub</h3>
+             </div>
+             <div style="display:flex; flex-direction:column; gap:16px;">
+                <div class="integration-item" style="padding:16px; background:var(--bg3); border-radius:16px; border:1px solid var(--border);">
+                   <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                      <i class="fab fa-microsoft" style="font-size:24px; color:#00a1f1;"></i>
+                      <div style="flex:1;"><strong>Microsoft Teams</strong><br><span style="font-size:11px; color:var(--text2);">Sync Training Calendar</span></div>
+                      <span class="status-badge done" style="background:var(--green); color:#fff; font-size:10px;">Active</span>
+                   </div>
+                   <button class="btn-outline" style="width:100%; justify-content:center; font-size:11px; color:var(--text);">Cấu hình Webhook</button>
+                </div>
+
+                <div class="integration-item" style="padding:16px; background:var(--bg3); border-radius:16px; border:1px solid var(--border); opacity:0.7;">
+                   <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                      <i class="fas fa-video" style="font-size:24px; color:#2d8cff;"></i>
+                      <div style="flex:1;"><strong>Zoom Meetings</strong><br><span style="font-size:11px; color:var(--text2);">Chưa kết nối</span></div>
+                   </div>
+                   <button class="btn-link" style="width:100%; justify-content:center; font-size:11px;">Kết nối ngay</button>
+                </div>
+
+                <div class="admin-feature-toggle" style="background:rgba(26,77,160,0.05); padding:16px; border-radius:16px;">
+                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                      <span style="font-size:13px; font-weight:700;">Điểm danh tự động</span>
+                      <div class="toggle-switch active"></div>
+                   </div>
+                   <p style="font-size:11px; color:var(--text2);">Hệ thống tự động ghi nhận chuyên cần nếu nhân viên tham gia meeting > 75% thời lượng.</p>
+                </div>
+             </div>
+          </div>
+       </div>
+    </div>
+
+    <!-- SECTION 5: ANALYTICS & REPORTING -->
+    <div class="admin-section" id="admin-analytics">
+        <div class="report-kpis" style="grid-template-columns: repeat(4, 1fr); gap:16px; margin-bottom:24px;">
+           <div class="report-kpi" style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px; text-align:center;">
+              <div class="rk-value" style="font-size:24px; font-weight:800; color:var(--blue);">2,840</div>
+              <div class="rk-label" style="font-size:12px; color:var(--text2); margin-top:4px;">Tổng XP toàn công ty</div>
+           </div>
+           <div class="report-kpi" style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px; text-align:center;">
+              <div class="rk-value" style="font-size:24px; font-weight:800; color:var(--green);">92%</div>
+              <div class="rk-label" style="font-size:12px; color:var(--text2); margin-top:4px;">Tỉ lệ tuân thủ HSE</div>
+           </div>
+           <div class="report-kpi" style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px; text-align:center;">
+              <div class="rk-value" style="font-size:24px; font-weight:800; color:var(--orange);">142</div>
+              <div class="rk-label" style="font-size:12px; color:var(--text2); margin-top:4px;">Chứng chỉ đã cấp</div>
+           </div>
+           <div class="report-kpi" style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px; text-align:center;">
+              <div class="rk-value" style="font-size:24px; font-weight:800; color:var(--accent);">8.4h</div>
+              <div class="rk-label" style="font-size:12px; color:var(--text2); margin-top:4px;">Giờ học/Nhân viên</div>
+           </div>
+        </div>
+
+        <div class="dashboard-grid">
+           <div class="widget span-2">
+              <div class="widget-header">
+                 <h3><i class="fas fa-file-contract"></i> Tra cứu Transcript & Chứng chỉ</h3>
+                 <div style="display:flex; gap:10px;">
+                    <div class="search-box" style="width:240px; height:36px; background:var(--bg3);"><i class="fas fa-search"></i><input type="text" placeholder="Tên hoặc mã NV..."></div>
+                    <button class="btn-outline" style="color:var(--text); font-size:12px;"><i class="fas fa-filter"></i> Lọc Khối</button>
+                 </div>
+              </div>
+              <div style="overflow-x: auto;">
+                 <table style="width:100%; border-collapse: collapse; font-size:12px; text-align: left;">
+                    <thead>
+                       <tr style="border-bottom: 2px solid var(--border); background: var(--bg3);">
+                          <th style="padding:14px;">Nhân viên</th>
+                          <th style="padding:14px;">Khối / Bộ phận</th>
+                          <th style="padding:14px;">Tiến độ chung</th>
+                          <th style="padding:14px;">Kết quả gần nhất</th>
+                          <th style="padding:14px; text-align:right;">Hành động</th>
+                       </tr>
+                    </thead>
+                    <tbody>
+                       <tr style="border-bottom: 1px solid var(--border);">
+                          <td style="padding:14px;"><strong>Trần Hương</strong><br><span style="font-size:10px; color:var(--text2);">huong.t@mhc.vn</span></td>
+                          <td style="padding:14px;">Khối Văn phòng<br><span style="font-size:10px; color:var(--text2);">P. Marketing</span></td>
+                          <td style="padding:14px;">
+                             <div style="display:flex; align-items:center; gap:8px;">
+                                <div class="progress-bar" style="width:60px; height:4px;"><div class="progress-fill" style="width:95%;"></div></div>
+                                <span style="font-size:10px;">95%</span>
+                             </div>
+                          </td>
+                          <td style="padding:14px;"><span class="status-badge done" style="font-size:10px;">88/100 (Pass)</span></td>
+                          <td style="padding:14px; text-align:right;"><button class="btn-link" style="color:var(--blue);"><i class="fas fa-file-download"></i> Transcript</button></td>
+                       </tr>
+                       <tr style="border-bottom: 1px solid var(--border);">
+                          <td style="padding:14px;"><strong>Lê Văn Nam</strong><br><span style="font-size:10px; color:var(--text2);">nam.lv@mhc.vn</span></td>
+                          <td style="padding:14px;">Khối Dự án<br><span style="font-size:10px; color:var(--text2);">Dự án Vũng Tàu</span></td>
+                          <td style="padding:14px;">
+                             <div style="display:flex; align-items:center; gap:8px;">
+                                <div class="progress-bar" style="width:60px; height:4px;"><div class="progress-fill" style="width:42%;"></div></div>
+                                <span style="font-size:10px;">42%</span>
+                             </div>
+                          </td>
+                          <td style="padding:14px;"><span class="status-badge processing" style="font-size:10px;">Đang thi</span></td>
+                          <td style="padding:14px; text-align:right;"><button class="btn-link" style="color:var(--text2);"><i class="fas fa-eye"></i> Chi tiết</button></td>
+                       </tr>
+                    </tbody>
+                 </table>
+              </div>
+           </div>
+
+           <div class="widget">
+              <div class="widget-header">
+                 <h3><i class="fas fa-paper-plane"></i> Báo cáo tự động (Auto-Report)</h3>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                 <div class="auto-report-item" style="padding:16px; background:var(--bg3); border-radius:16px; border:1px solid var(--border);">
+                    <div style="font-weight:700; font-size:13px; margin-bottom:4px;">Báo cáo Tiến độ Khối Dự án</div>
+                    <div style="font-size:11px; color:var(--text2); margin-bottom:12px;">Gửi cho: Giám đốc dự án<br>Lịch: 08:00 Thứ 2 hàng tuần</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                       <span class="status-badge done" style="font-size:10px;">Active</span>
+                       <button class="btn-link" style="font-size:11px;">Thiết lập</button>
+                    </div>
+                 </div>
+                 <div class="auto-report-item" style="padding:16px; background:var(--bg3); border-radius:16px; border:1px solid var(--border); border-left:4px solid var(--orange);">
+                    <div style="font-weight:700; font-size:13px; margin-bottom:4px;">Cảnh báo hết hạn HSE</div>
+                    <div style="font-size:11px; color:var(--text2); margin-bottom:12px;">Gửi cho: Ban An toàn (QHSE)<br>Lịch: Ngay khi phát hiện</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                       <span class="status-badge done" style="font-size:10px;">Active</span>
+                       <button class="btn-link" style="font-size:11px;">Thiết lập</button>
+                    </div>
+                 </div>
+                 <button class="btn-outline" style="width:100%; justify-content:center; color:var(--text); margin-top:8px;"><i class="fas fa-plus"></i> Tạo lịch gửi mới</button>
+              </div>
+           </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6: SYSTEM SETTINGS & UX -->
+    <div class="admin-section" id="admin-settings">
+       <div class="dashboard-grid">
+          <div class="widget">
+             <div class="widget-header">
+                <h3><i class="fas fa-palette"></i> Branding & Portal Identity</h3>
+             </div>
+             <div class="input-group" style="margin-bottom:20px;">
+                <label style="display:block; font-size:12px; font-weight:700; margin-bottom:8px;">Brand Color Palette</label>
+                <div style="display:flex; gap:12px;">
+                   <div class="color-picker-item active" style="width:36px; height:36px; border-radius:50%; background:#1A4DA0; cursor:pointer; border:2px solid #fff; box-shadow:0 0 0 2px var(--blue);"></div>
+                   <div class="color-picker-item" style="width:36px; height:36px; border-radius:50%; background:#27AE60; cursor:pointer;"></div>
+                   <div class="color-picker-item" style="width:36px; height:36px; border-radius:50%; background:#F5A000; cursor:pointer;"></div>
+                   <div class="color-picker-item" style="width:36px; height:36px; border-radius:50%; background:#E53535; cursor:pointer;"></div>
+                   <button class="btn-link" style="width:36px; height:36px; border-radius:50%; border:1px dashed var(--border); display:flex; align-items:center; justify-content:center;"><i class="fas fa-plus"></i></button>
+                </div>
+             </div>
+             <div class="input-group" style="margin-bottom:20px;">
+                <label style="display:block; font-size:12px; font-weight:700; margin-bottom:8px;">Company Logo (Main Header)</label>
+                <div style="border:2px dashed var(--border); border-radius:12px; padding:20px; text-align:center;">
+                   <img src="https://img.icons8.com/color/48/000000/company.png" style="opacity:0.5; margin-bottom:8px;"><br>
+                   <button class="btn-link" style="font-size:12px;">Thay đổi Logo</button>
+                </div>
+             </div>
+             <div class="input-group">
+                <label style="display:block; font-size:12px; font-weight:700; margin-bottom:8px;">Portal Layout Mode</label>
+                <div style="display:flex; gap:10px;">
+                   <button class="btn-outline active" style="flex:1; font-size:11px; padding:8px; color:var(--text); border-color:var(--blue);"><i class="fas fa-desktop"></i> Grid-based</button>
+                   <button class="btn-outline" style="flex:1; font-size:11px; padding:8px; color:var(--text2);"><i class="fas fa-list"></i> Linear List</button>
+                </div>
+             </div>
+          </div>
+
+          <div class="widget">
+             <div class="widget-header">
+                <h3><i class="fas fa-medal"></i> Gamification Engine</h3>
+                <div class="toggle-switch active"></div>
+             </div>
+             <div style="display:flex; flex-direction:column; gap:20px; margin-top:10px;">
+                <div class="gamification-card" style="display:flex; align-items:center; gap:12px;">
+                   <div style="width:48px; height:48px; background:rgba(245,160,0,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--orange); font-size:24px;"><i class="fas fa-award"></i></div>
+                   <div style="flex:1;">
+                      <div style="font-weight:700; font-size:14px;">Hệ thống Huy hiệu (Badges)</div>
+                      <div style="font-size:11px; color:var(--text2);">12 huy hiệu hiện đang hoạt động</div>
+                   </div>
+                   <button class="btn-link">Edit</button>
+                </div>
+                <div class="gamification-card" style="display:flex; align-items:center; gap:12px;">
+                   <div style="width:48px; height:48px; background:rgba(39,174,96,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--green); font-size:24px;"><i class="fas fa-star"></i></div>
+                   <div style="flex:1;">
+                      <div style="font-weight:700; font-size:14px;">Quy tắc cộng điểm XP</div>
+                      <div style="font-size:11px; color:var(--text2);">10 XP / video, 50 XP / Quiz</div>
+                   </div>
+                   <button class="btn-link">Edit</button>
+                </div>
+                <div class="gamification-card" style="display:flex; align-items:center; gap:12px;">
+                   <div style="width:48px; height:48px; background:rgba(26,77,160,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--blue); font-size:24px;"><i class="fas fa-trophy"></i></div>
+                   <div style="flex:1;">
+                      <div style="font-weight:700; font-size:14px;">Bảng vinh danh tháng</div>
+                      <div style="font-size:11px; color:var(--text2);">Tự động reset vào ngày 01</div>
+                   </div>
+                   <div class="toggle-switch active"></div>
+                </div>
+             </div>
+          </div>
+
+          <div class="widget">
+             <div class="widget-header">
+                <h3><i class="fas fa-bell"></i> Notification Center</h3>
+             </div>
+             <div class="input-group" style="margin-bottom:16px;">
+                <label style="display:block; font-size:12px; font-weight:700; margin-bottom:8px;">Kênh thông báo mặc định</label>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                   <label style="font-size:12px; display:flex; align-items:center; gap:8px;"><input type="checkbox" checked> Email (SMTP Global)</label>
+                   <label style="font-size:12px; display:flex; align-items:center; gap:8px;"><input type="checkbox" checked> In-App Push Notification</label>
+                   <label style="font-size:12px; display:flex; align-items:center; gap:8px;"><input type="checkbox"> SMS Gateway (Thanh toán sau)</label>
+                </div>
+             </div>
+             <div class="input-group">
+                <label style="display:block; font-size:12px; font-weight:700; margin-bottom:8px;">Mẫu Email chào mừng</label>
+                <textarea style="width:100%; height:100px; background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:11px; color:var(--text); font-family:inherit;">Chào {{name}}, Chào mừng bạn gia nhập MHC Academy! Lộ trình đầu tiên của bạn là {{course_name}}...</textarea>
+             </div>
+             <button class="btn-primary" style="width:100%; justify-content:center; margin-top:16px; background:var(--blue);">Cập nhật cấu hình</button>
+          </div>
+       </div>
+    </div>
+  </div>
+
+</main>
+
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header"><h3>Thông báo</h3><button onclick="toggleNotif()"><i class="fas fa-times"></i></button></div>
+  <div class="notif-list">
+    <div class="notif-item unread"><div class="notif-icon purple"><i class="fas fa-rocket"></i></div><div><div class="notif-text">Lộ trình <strong>Hòa nhập nhân viên mới</strong> đã sẵn sàng cho bạn!</div><div class="notif-time">Vừa xong</div></div></div>
+
+    <div class="notif-item unread"><div class="notif-icon blue"><i class="fas fa-certificate"></i></div><div><div class="notif-text">Bạn đã đạt chứng chỉ <strong>Power BI cơ bản</strong></div><div class="notif-time">2 giờ trước</div></div></div>
+    <div class="notif-item unread"><div class="notif-icon orange"><i class="fas fa-fire"></i></div><div><div class="notif-text">Chuỗi học 12 ngày! Tuyệt vời 🔥</div><div class="notif-time">Hôm nay</div></div></div>
+    <div class="notif-item unread"><div class="notif-icon red"><i class="fas fa-exclamation-triangle"></i></div><div><div class="notif-text"><strong>An toàn thông tin</strong> hết hạn trong 2 ngày</div><div class="notif-time">Hôm nay</div></div></div>
+    <div class="notif-item"><div class="notif-icon green"><i class="fas fa-star"></i></div><div><div class="notif-text">Bạn lên hạng <strong>Cấp 5</strong></div><div class="notif-time">Hôm qua</div></div></div>
+  </div>
+</div>
+<div class="overlay" id="overlay" onclick="closeOverlays()"></div>
+
+<style>
+/* FORCED BRIGHT MODERN MODAL */
+.result-modal {
+  background: #ffffff !important;
+  border-radius: 30px !important;
+  padding: 56px 40px !important;
+  text-align: center;
+  max-width: 440px !important;
+  width: 90%;
+  transform: translateY(30px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.5) inset !important;
+  position: relative;
+  overflow: hidden;
+}
+.modal-overlay.active .result-modal {
+  transform: translateY(0) scale(1) !important;
+}
+.rm-icon {
+  width: 110px !important;
+  height: 110px !important;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54px !important;
+  margin: 0 auto 28px !important;
+  box-shadow: 0 15px 35px rgba(16,185,129,0.4), inset 0 -4px 10px rgba(0,0,0,0.2) !important;
+  border: 4px solid #ffffff;
+}
+.result-modal h2 {
+  color: #1A202C !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+}
+.result-modal p {
+  color: #64748B !important;
+}
+.rm-score-box {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  margin-bottom: 32px !important;
+  display: flex;
+  justify-content: space-around;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+.rm-score-box .divider {
+  width: 1px; background: #E2E8F0 !important;
+}
+.rm-score-box .score-val { color: #1A4DA0 !important; }
+.rm-score-box .xp-val { color: #F5A000 !important; }
+.rm-score-box .label { color: #64748B !important; }
+</style>
+
+<!-- QUIZ RESULT MODAL -->
+<div class="modal-overlay" id="quizResultModal">
+  <div class="result-modal">
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 120px; background: linear-gradient(180deg, rgba(16,185,129,0.15) 0%, transparent 100%); pointer-events: none;"></div>
+    <div class="rm-icon" style="position: relative; z-index: 2;"><i class="fas fa-award"></i></div>
+    <h2 style="font-size: 28px; margin-bottom: 8px; position: relative; z-index: 2;">Chúc mừng!</h2>
+    <p style="color: var(--text2); margin-bottom: 24px;">Bạn đã hoàn thành xuất sắc bài kiểm tra.</p>
+    
+    <div class="rm-score-box">
+      <div>
+        <div class="score-val" style="font-size: 36px; font-weight: 900;">10/10</div>
+        <div class="label" style="font-size: 14px; margin-top: 4px; font-weight: 600;">Điểm số</div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="xp-val" style="font-size: 36px; font-weight: 900;">+50</div>
+        <div class="label" style="font-size: 14px; margin-top: 4px; font-weight: 600;">XP Nhận được</div>
+      </div>
+    </div>
+    
+    <div style="display: flex; gap: 16px;">
+      <button class="btn-outline" style="flex: 1; justify-content: center;" onclick="document.getElementById('quizResultModal').classList.remove('active')">Đóng</button>
+      <button class="btn-primary" style="flex: 1; justify-content: center; background: var(--green);" onclick="switchPage('dashboard'); document.getElementById('quizResultModal').classList.remove('active')"><i class="fas fa-download"></i> Tải chứng chỉ</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- CHATBOT UI -->
+<div class="mhc-chatbot-container">
+  <button class="chatbot-fab" id="chatbotFab" title="Hỗ trợ học tập">
+    <div class="cute-robot fab-size">
+      <div class="robot-face">
+        <div class="robot-eye left"></div>
+        <div class="robot-eye right"></div>
+        <div class="robot-cheek left"></div>
+        <div class="robot-cheek right"></div>
+        <div class="robot-mouth"></div>
+      </div>
+    </div>
+    <span class="fab-badge"></span>
+  </button>
+
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <div class="chatbot-identity">
+        <div class="chatbot-avatar">
+          <div class="cute-robot">
+            <div class="robot-face">
+              <div class="robot-eye left"></div>
+              <div class="robot-eye right"></div>
+              <div class="robot-cheek left"></div>
+              <div class="robot-cheek right"></div>
+              <div class="robot-mouth"></div>
+            </div>
+          </div>
+          <span class="online-status"></span>
+        </div>
+        <div>
+          <div class="chatbot-name">MHC AI Assistant</div>
+          <div class="chatbot-status">Sẵn sàng hỗ trợ bạn</div>
+        </div>
+      </div>
+      <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="chatbot-body" id="chatbotBody">
+      <div class="chat-message bot">
+        Chào bạn! 👋 Tôi là trợ lý ảo của MHC Academy. Tôi có thể giúp gì cho bạn trong việc học tập hôm nay?
+      </div>
+      <div class="chat-suggestions">
+        <button class="chat-chip" onclick="handleChatSuggestion('Lộ trình học của tôi')">Lộ trình học của tôi</button>
+        <button class="chat-chip" onclick="handleChatSuggestion('Cách đổi mật khẩu')">Cách đổi mật khẩu</button>
+        <button class="chat-chip" onclick="handleChatSuggestion('Chứng chỉ của tôi')">Chứng chỉ của tôi</button>
+        <button class="chat-chip" onclick="handleChatSuggestion('Top bảng xếp hạng')">Top bảng xếp hạng</button>
+      </div>
+    </div>
+
+    <div class="chatbot-footer">
+      <div class="chat-input-wrapper">
+        <input type="text" id="chatInput" placeholder="Nhập câu hỏi của bạn..." autocomplete="off">
+        <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
